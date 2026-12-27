@@ -1,0 +1,37 @@
+name: Queue probe
+# Temporary: measures how long each macOS image label waits in the queue before
+# the first step runs. Delete once the runner strategy is settled.
+on:
+  workflow_dispatch:
+
+jobs:
+  macos-26:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - name: Report
+        run: |
+          echo "label=macos-26"
+          xcodebuild -version || true
+          xcrun --sdk iphoneos --show-sdk-version || true
+
+  xcode-27:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Report
+        run: |
+          echo "label=xcode-27"
+          xcodebuild -version || true
+          xcrun --sdk iphoneos --show-sdk-version || true
+
+  macos-26-xlarge:
+    runs-on: macos-26-xlarge
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - name: Report
+        run: |
+          echo "label=macos-26-xlarge"
+          sysctl -n hw.ncpu || true
+          xcodebuild -version || true
