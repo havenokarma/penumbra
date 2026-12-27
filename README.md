@@ -38,6 +38,7 @@ profiles**, all with kernel read/write capability and on-device validation:
 | --- | --- | --- |
 | iPhone 11 (`iPhone12,1`) | `24B156` / `24B119` | 27.2.1 / 27.2 |
 | iPhone 11 Pro (`iPhone12,3`) | `24B156` | 27.2.1 |
+| iPhone 12 mini (`iPhone13,1`) | `24B156` | 27.2.1 (candidate; RUN TESTS pending) |
 | iPhone SE 2 (`iPhone12,8`) | `24A446` / `24B156` | 27.0.1 / 27.2.1 |
 | iPad mini A17 Pro (`iPad16,1`) | `24B156` | 27.2.1 |
 | iPhone 14 Pro Max (`iPhone15,3`) | `24B156` / `24B5089g` | 27.2.1 / 27.2 beta 2 |

@@ -1145,6 +1145,285 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroTemplateSHA256 =
             "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
         .zeroMapCount = 1,
+    }
+    {
+        // A14 (iPhone13,1) on 27.0.  Every kernel address and the ANE stack
+        // geometry below are derived from the exact 24A437 kernelcache.
+        // AppleH11ANEInterface's h13 configuration uses HWX subtype 4.
+        .identifier = "iphone13,1-24A437",
+        .machine = "iPhone13,1",
+        .build = "24A437",
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffff00700c000ULL,
+        .imageSize = 0x3eb4000ULL,
+        .traceRingBase = 0xfffffff00ae806f0ULL,
+        .traceRingCounter = 0xfffffff00ae986f0ULL,
+        // Exact-build kernel __DATA,__bss ends at 0xfffffff00ad78fc8 while
+        // its writable segment ends at 0xfffffff00ad7c000.  Use the final
+        // page-aligned 0x3000 bytes of that linker padding.
+        .scratchBase = 0xfffffff00ad79000ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffff00a158000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        // host_statistics64 cache table at 0xfffffff00acac0c8, stride 0x28.
+        // Entry 1 (HOST_VM_INFO64) points at 0xfffffff00ad39650; the table
+        // fixups give the same flavor-3 and flavor-5 bulk entries as H12.
+        .hostVMInfo64ControlBase = 0xfffffff00acac0f0ULL,
+        .hostVMInfo64DataBase = 0xfffffff00ad39650ULL,
+        .hostVMInfo64Size = 0x1a0,
+        .bulkReadControlBase = 0xfffffff00acac1e0ULL,
+        .bulkReadDataBase = 0xfffffff00ad398ecULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffff00acac118ULL,
+        .bulkReadAckDataBase = 0xfffffff00ad397f0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        // The 27.0 H13 driver loads its read aux/envelope pair from
+        // +0x2710/+0x2718 instead of 24B156's +0x2748/+0x2750.
+        .readPostObjectLinkOffset = 0x2710,
+        // programLoadFromMachoFile writes its result through saved x26
+        // (planes 237/238); the context pointer remains saved x19 (251/252).
+        .readSinkLowPlane = 237,
+        .readSinkHighPlane = 238,
+        .hwxCPUSubtype = 4,
+        .readTemplate = "read_h13_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "729e2cea6e95b2676c1d5c30de811eebe6846a95b49421a5ca2e503ca7009802",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        // The max store reloads the caller's pointer from saved x24 in the
+        // bind caller, which sits at plane 93/94 on this build.
+        .writeLowPlane = 93,
+        .writeHighPlane = 94,
+        .exactBindVectorOffset = 0x160,
+        .exactCallerProcedureLowPlane = 163,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        // The 27.0-era two-map zero-redirect carrier suppresses the post-store
+        // helper writeback while the second map pair performs the zero store.
+        .zeroTemplate = "zero_h13_template",
+        .zeroTemplateSize = 81920,
+        .zeroTemplateSHA256 =
+            "77117e923fa7a12cc00063571814440265be661bd49ae720ea2bc3db335eb16c",
+        .zeroMapCount = 2,
+    },
+    {
+        // A14 (iPhone13,1) on 27.0.1.  The exact 24A446 fileset kernelcache
+        // is byte-identical to 24A437 for com.apple.kernel and
+        // AppleH11ANEInterface (only 15 peripheral kexts differ), so every
+        // kernel address and the H13 ANE stack geometry below carry over
+        // exactly.  Exact 24A446 kernelcache SHA-256:
+        // 76e0da7892f11a1ff7265cf217306c1211434682a2f398f6bfd7a042d7611fd4
+        // AppleH11ANEInterface's h13 configuration uses HWX subtype 4.
+        .identifier = "iphone13,1-24A446",
+        .machine = "iPhone13,1",
+        .build = "24A446",
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffff00700c000ULL,
+        .imageSize = 0x3eb4000ULL,
+        .traceRingBase = 0xfffffff00ae806f0ULL,
+        .traceRingCounter = 0xfffffff00ae986f0ULL,
+        // Exact-build kernel __DATA,__bss ends at 0xfffffff00ad78fc8 while
+        // its writable segment ends at 0xfffffff00ad7c000.  Use the final
+        // page-aligned 0x3000 bytes of that linker padding.
+        .scratchBase = 0xfffffff00ad79000ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffff00a158000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        // host_statistics64 cache table at 0xfffffff00acac0c8, stride 0x28.
+        // Entry 1 (HOST_VM_INFO64) points at 0xfffffff00ad39650; the table
+        // fixups give the same flavor-3 and flavor-5 bulk entries as H12.
+        .hostVMInfo64ControlBase = 0xfffffff00acac0f0ULL,
+        .hostVMInfo64DataBase = 0xfffffff00ad39650ULL,
+        .hostVMInfo64Size = 0x1a0,
+        .bulkReadControlBase = 0xfffffff00acac1e0ULL,
+        .bulkReadDataBase = 0xfffffff00ad398ecULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffff00acac118ULL,
+        .bulkReadAckDataBase = 0xfffffff00ad397f0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        // The 27.0 H13 driver loads its read aux/envelope pair from
+        // +0x2710/+0x2718 instead of 24B156's +0x2748/+0x2750.
+        .readPostObjectLinkOffset = 0x2710,
+        // programLoadFromMachoFile writes its result through saved x26
+        // (planes 237/238); the context pointer remains saved x19 (251/252).
+        .readSinkLowPlane = 237,
+        .readSinkHighPlane = 238,
+        .hwxCPUSubtype = 4,
+        .readTemplate = "read_h13_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "729e2cea6e95b2676c1d5c30de811eebe6846a95b49421a5ca2e503ca7009802",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        // The max store reloads the caller's pointer from saved x24 in the
+        // bind caller, which sits at plane 93/94 on this build.
+        .writeLowPlane = 93,
+        .writeHighPlane = 94,
+        .exactBindVectorOffset = 0x160,
+        .exactCallerProcedureLowPlane = 163,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        // The 27.0-era two-map zero-redirect carrier suppresses the post-store
+        // helper writeback while the second map pair performs the zero store.
+        .zeroTemplate = "zero_h13_template",
+        .zeroTemplateSize = 81920,
+        .zeroTemplateSHA256 =
+            "77117e923fa7a12cc00063571814440265be661bd49ae720ea2bc3db335eb16c",
+        .zeroMapCount = 2,
+    },
+    {
+        // A14 (iPhone13,1) on 27.2.1 (24B156).  Kernel addresses come from
+        // tools/target_profile.py on the exact 24B156 fileset kernelcache
+        // (sha256 2f50ac8d8c1f846e0e856c6034a397ecf8b337921d25e956c90026de2ed0e591).
+        // The 24B156 AppleH11ANEInterface kext is shared with the other
+        // AppleH11ANEInterface targets in this build: the enclosing caller
+        // writes the read result through saved x27 (planes 235/236), the
+        // read context remains x19 (251/252), max write uses 91/92, the
+        // legacy read aux/envelope pair is at +0x2748/+0x2750 (offset 0),
+        // and write64_exact reloads the caller procedure from main-sp+0xe0
+        // (planes 165/166).  The H13 two-map zero carrier (105/106) is
+        // unchanged apart from the 24B156 plane layout.  Read carrier is a
+        // 24B156-native H13 variant of read_h13_template retargeted from
+        // planes 237/238 to 235/236.  Scratch uses the final 0x3000 bytes of
+        // the graphics trace ring; __DATA linker padding after __bss has only
+        // 0x1f38 bytes in this kernelcache, below the required 0x3000 minimum.
+        // Runtime validation is pending on a physical iPhone 12 mini.
+        .identifier = "iphone13,1-24B156",
+        .machine = "iPhone13,1",
+        .build = "24B156",
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffff00700c000ULL,
+        .imageSize = 0x3ef8000ULL,
+        .traceRingBase = 0xfffffff00aec1280ULL,
+        .traceRingCounter = 0xfffffff00aed9280ULL,
+        .scratchBase = 0xfffffff00aed6280ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffff00a194000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        // host_statistics64 cache table at 0xfffffff00acec0c8, stride 0x28.
+        // Entry 1 (HOST_VM_INFO64) points at 0xfffffff00ad7a650; the table
+        // fixups give flavor-3 slot 7 (/ad7a8ec) and flavor-5 slot 2
+        // (/ad7a7f0), matching the same-build H11 targets.
+        .hostVMInfo64ControlBase = 0xfffffff00acec0f0ULL,
+        .hostVMInfo64DataBase = 0xfffffff00ad7a650ULL,
+        .hostVMInfo64Size = 0x1a0,
+        .bulkReadControlBase = 0xfffffff00acec1e0ULL,
+        .bulkReadDataBase = 0xfffffff00ad7a8ecULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffff00acec118ULL,
+        .bulkReadAckDataBase = 0xfffffff00ad7a7f0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        .readPostObjectLinkOffset = 0,
+        .readSinkLowPlane = 235,
+        .readSinkHighPlane = 236,
+        .hwxCPUSubtype = 4,
+        .readTemplate = "read_h13_24b156_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "e65642565c9c143ded75521928bab445cce00a806b7fcd5f52e9ab188393ae57",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        .writeLowPlane = 91,
+        .writeHighPlane = 92,
+        .exactBindVectorOffset = 0x160,
+        .exactCallerProcedureLowPlane = 165,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        .zeroTemplate = "zero_h13_template",
+        .zeroTemplateSize = 81920,
+        .zeroTemplateSHA256 =
+            "77117e923fa7a12cc00063571814440265be661bd49ae720ea2bc3db335eb16c",
+        .zeroMapCount = 2,
+    },
+    {
+        .identifier = "iphone19,4-24C65",
+        .machine = "iPhone19,4",
+        .build = "24C65",
+        .capabilities = KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffe000700c000ULL,
+        .imageSize = 0x4a6c000ULL,
+        .traceRingBase = 0xfffffe000ba32690ULL,
+        .traceRingCounter = 0xfffffe000ba4a690ULL,
+        .scratchBase = 0xfffffe000ba47690ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffe000abf4000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        .hostVMInfo64ControlBase = 0xfffffe000b7cc130ULL,
+        .hostVMInfo64DataBase = 0xfffffe000b8cd008ULL,
+        .hostVMInfo64Size = 0x1a0,
+        .readPostObjectLinkOffset = 0,
+        .readSinkLowPlane = 235,
+        .readSinkHighPlane = 236,
+        .hwxCPUSubtype = 11,
+        .readTemplate = "read_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        .writeLowPlane = 0,
+        .writeHighPlane = 0,
+        .exactBindVectorOffset = 0,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        .zeroTemplate = "zero_template",
+        .zeroTemplateSize = 65536,
+        .zeroTemplateSHA256 =
+            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+        .zeroMapCount = 1,
     },
 };
 
