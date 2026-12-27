@@ -1145,7 +1145,7 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroTemplateSHA256 =
             "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
         .zeroMapCount = 1,
-    }
+    },
     {
         // A14 (iPhone13,1) on 27.0.  Every kernel address and the ANE stack
         // geometry below are derived from the exact 24A437 kernelcache.
